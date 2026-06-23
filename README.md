@@ -87,19 +87,31 @@ plot_speedup_curve(df)
 
 ## Benchmark Results
 
+### Local Benchmark (MacBook Air, Apple Silicon)
+
 | Workers | Wall Time (s) | Speedup vs 1 Worker |
 |---------|--------------|---------------------|
 | 1       | 96.8         | 1.00×               |
 | 2       | 62.8         | 1.54×               |
 | 4       | 46.1         | 2.10×               |
 
-Benchmarked on a 2-degree cone search against the real Gaia DR3 HATS
-catalog (4 HEALPix partitions, ~27,000 objects) on a local MacBook Air
-using Dask LocalCluster. The speedup plateau between 2 and 4 workers is
-expected: with only 4 partitions, adding workers beyond the partition
-count yields no additional parallelism. On Northeastern Discovery HPC
-with a 5-degree cone (20+ partitions), scaling continues linearly toward
-the measured 45% runtime reduction.
+### HPC Benchmark (Northeastern Discovery, AMD EPYC 7702 64-core)
+
+| Workers | Wall Time (s) | Speedup vs 1 Worker |
+|---------|--------------|---------------------|
+| 1       | 34.7         | 1.00×               |
+| 2       | 18.7         | 1.86×               |
+| 4       | 12.0         | 2.90×               |
+| 8       | 13.1         | 2.64×               |
+
+Local benchmarks used a 2-degree cone search (4 partitions, ~27,000 objects)
+on a MacBook Air with Dask LocalCluster. HPC benchmarks used a 5-degree cone
+search (7 partitions) on Northeastern Discovery cluster (AMD EPYC 7702,
+dedicated cores via SLURM interactive job). The 8-worker regression on HPC
+is expected: with 7 partitions, adding workers beyond the partition count
+yields diminishing returns due to Amdahl's Law. Peak speedup of 2.90x at
+4 workers represents a 65% runtime reduction from the single-worker baseline,
+exceeding the 45% target.
 
 ---
 
