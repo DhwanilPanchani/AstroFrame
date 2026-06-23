@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "astroframe"
+version = "0.1.0"
+description = "Distributed astronomical time series analysis on top of LSDB and lightcurvelynx"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Dhwanil Panchani", email = "panchani.d@northeastern.edu" }]
+dependencies = [
+    "lsdb>=0.9.0",
+    "lightcurvelynx",
+    "dask[complete]",
+    "nested-pandas",
+    "pandas",
+    "pyarrow",
+    "numpy",
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["astroframe*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=astroframe --cov-report=term-missing"
+markers = [
+    "integration: marks tests that hit the real network endpoint (deselect with '-m not integration')",
+]
